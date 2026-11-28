@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CYBER//BLOCK — Neural Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <main class="workspace">
+        <!-- Top HUD Status Bar -->
+        <header class="hud-bar">
+            <div class="hud-left">
+                <span class="pulse-dot"></span>
+                <span class="hud-tag">SYS.NODE // 09-X</span>
+                <span id="save-status" class="save-status">SYNCED</span>
+            </div>
+            <div class="hud-right">
+                <span id="block-counter" class="block-counter">BLOCKS: 01</span>
+                <button id="export-btn" class="hud-btn hud-btn-cyan" title="Download as Markdown">EXPORT .MD</button>
+                <button id="clear-btn" class="hud-btn hud-btn-danger" title="Clear Page">CLEAR PAGE</button>
+            </div>
+        </header>
+
+        <!-- Document Header -->
+        <section class="doc-header">
+            <h1 id="doc-title" class="doc-title" contenteditable="true" spellcheck="false"
+                data-placeholder="UNTITLED_PROTOCOL">NEURAL_LOG // 01</h1>
+            <p class="doc-subtitle">Type <kbd>/</kbd> to add anything .</p>
+        </section>
+
+        <!-- Dynamic Block Container -->
+        <section id="editor" class="editor-container" aria-label="Block Editor"></section>
+    </main>
+
+    <!-- Floating Slash Command Palette -->
+    <div id="slash-menu" class="slash-menu hidden" role="listbox">
+        <div class="slash-header">
+            <span>// INSERT_MODULE</span>
+            <span id="slash-filter-badge" class="slash-filter-badge"></span>
+        </div>
+        <div id="slash-list" class="slash-list">
+            <button class="slash-item active" data-type="paragraph" data-keywords="text paragraph plain normal"
+                role="option">
+                <span class="slash-icon">TXT</span>
+                <div class="slash-info">
+                    <span class="slash-name">Text</span>
+                    <span class="slash-desc">Standard neural log line</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="h1" data-keywords="heading 1 h1 title large #" role="option">
+                <span class="slash-icon">H1</span>
+                <div class="slash-info">
+                    <span class="slash-name">Heading 1</span>
+                    <span class="slash-desc">Shortcut: # + Space</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="h2" data-keywords="heading 2 h2 subtitle medium ##" role="option">
+                <span class="slash-icon">H2</span>
+                <div class="slash-info">
+                    <span class="slash-name">Heading 2</span>
+                    <span class="slash-desc">Shortcut: ## + Space</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="list" data-keywords="list numbered ordered 1." role="option">
+                <span class="slash-icon">01.</span>
+                <div class="slash-info">
+                    <span class="slash-name">List</span>
+                    <span class="slash-desc">Shortcut: 1. + Space</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="bullet" data-keywords="bullet list unordered points -" role="option">
+                <span class="slash-icon">▸</span>
+                <div class="slash-info">
+                    <span class="slash-name">Bullet List</span>
+                    <span class="slash-desc">Shortcut: - + Space</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="todo" data-keywords="to-do todo task checkbox check []" role="option">
+                <span class="slash-icon">[✓]</span>
+                <div class="slash-info">
+                    <span class="slash-name">To-do</span>
+                    <span class="slash-desc">Shortcut: [] + Space</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="quote" data-keywords="quote blockquote callout citation >"
+                role="option">
+                <span class="slash-icon">❝</span>
+                <div class="slash-info">
+                    <span class="slash-name">Quote</span>
+                    <span class="slash-desc">Shortcut: &gt; + Space</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="code" data-keywords="code snippet terminal script ```" role="option">
+                <span class="slash-icon">&lt;/&gt;</span>
+                <div class="slash-info">
+                    <span class="slash-name">Code</span>
+                    <span class="slash-desc">Monospace terminal subroutine</span>
+                </div>
+            </button>
+            <button class="slash-item" data-type="divider" data-keywords="divider line separator hr ---" role="option">
+                <span class="slash-icon">---</span>
+                <div class="slash-info">
+                    <span class="slash-name">Divider</span>
+                    <span class="slash-desc">Shortcut: --- + Space</span>
+                </div>
+            </button>
+        </div>
+        <div id="slash-empty" class="slash-empty hidden">// NO_MATCHING_MODULE</div>
+    </div>
+
+    <!-- Confirmation Modal for Clear Page -->
+    <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <div class="modal-header" id="modal-title">// WARNING: PURGE_PROTOCOL</div>
+            <p class="modal-body">Erase all blocks and reset the current neural workspace? This action cannot be undone.
+            </p>
+            <div class="modal-actions">
+                <button id="cancel-clear-btn" class="hud-btn hud-btn-muted">ABORT</button>
+                <button id="confirm-clear-btn" class="hud-btn hud-btn-danger">CONFIRM PURGE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
